@@ -7,7 +7,7 @@
 ## 工作原理
 
 - 指令通过 `@deepseek-ai/dsh-commands` 注册（与 `/compact`、`/goal`、`/plan` 同一注册表）。
-- 问题通过 `ctx.subagents.start("fork", …)` 委派给子代理。`fork` 提供方会创建一个**以父会话已完成轮次为种子**的子代理，因此附带问题能基于完整的主会话上下文来回答。
+- 问题通过 `ctx.subagents.startActivation({ provider: "fork", …, delivery: "caller" })` 委派给子代理。`fork` 提供方会创建一个**以父会话已完成轮次为种子**的子代理，因此附带问题能基于完整的主会话上下文来回答。
 - 子代理的答案以普通指令结果返回。指令结果由 UI 适配器直接渲染，**永远不会进入模型历史**——这就是"不污染上下文"的保证。
 
 ## 用法
@@ -47,15 +47,20 @@
 
 | Harness（`@deepseek-ai/dsh-*`） | cordis | schemastery | 状态                                                            |
 | ------------------------------ | ------ | ----------- | --------------------------------------------------------------- |
-| `0.2.0-rc.2`                   | 4.0.4  | 3.18.4      | ✅ 已验证 —— DSH Desktop 2.0.17，端到端跑通 `/btw`（2026-10-01）  |
-| `0.1.5-rc.2`                   | 4.0.2  | 3.18.2      | ✅ 已验证 —— DSH Desktop 2.0.13，端到端跑通 `/btw`（2026-09-23）  |
-| `0.1.1-rc.2`                   | 4.0.1  | 3.18.1      | ✅ 已验证 —— DSH Desktop 2.0.3                                   |
+| `0.3.0-rc.4`                   | 4.2.1  | 3.20.1      | ✅ 已验证 —— DeepSeek Harness 0.3.0-rc.4，端到端跑通 `/btw`（2026-12-23）—— 插件 0.1.3+ |
+| `0.2.0-rc.2`                   | 4.0.4  | 3.18.4      | ✅ 已验证 —— DSH Desktop 2.0.17，端到端跑通 `/btw`（2026-10-01）—— 插件 0.1.2 |
+| `0.1.5-rc.2`                   | 4.0.2  | 3.18.2      | ✅ 已验证 —— DSH Desktop 2.0.13，端到端跑通 `/btw`（2026-09-23）—— 插件 0.1.2 |
+| `0.1.1-rc.2`                   | 4.0.1  | 3.18.1      | ✅ 已验证 —— DSH Desktop 2.0.3 —— 插件 0.1.2 |
 
 插件依赖的命令面（`commands.register()`、`CommandInvocation`、`CommandResult`、
-`subagents.getProvider()` / `start()`、`SubagentRun.result` / `dispose()`、
+`subagents.getProvider()`、`SubagentActivation.result` / `dispose()`、
 `SubagentResult.output` / `stopReason` 及五个 stop reason）在上述版本线之间没有破坏性变更。
-`0.2.0` 唯一的差异是一处收紧：`SubagentResult.output` 变为 `readonly ContentBlock[]`，
-插件现有的 `filter`/`map` 用法本就满足该约束。
+从 DSH `0.2.1-alpha.1` 起，委派改用受管子代理激活 API：
+`ctx.subagents.startActivation({ provider, label, prompt, parent, signal,
+delivery: "caller", … })`；它所取代的 `ctx.subagents.start(provider, request)`
+在 `0.3.0-rc.4` 中已不存在，因此插件 0.1.3+ 需要这个新 API。
+（`0.2.0` 还把 `SubagentResult.output` 收紧为 `readonly ContentBlock[]`，
+插件现有的 `filter`/`map` 用法本就满足该约束。）
 
 ## 配置
 

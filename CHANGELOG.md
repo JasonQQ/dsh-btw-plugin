@@ -2,6 +2,23 @@
 
 All notable changes to `@jasonqq/dsh-btw-plugin` are documented here.
 
+## 0.1.3 — 2026-12-23
+
+- Adapted to the DSH `0.3.0-rc.4` subagent API. `ctx.subagents.start(provider,
+  request)` no longer exists there; delegation now uses the managed activation
+  API introduced by the `v0.2.1-alpha.1` upgrade guide:
+  `ctx.subagents.startActivation({ provider, label, prompt, parent, signal,
+  delivery: "caller", … })`. `delivery: "caller"` returns the result to the
+  handler only — no model-facing parent completion notice — preserving the
+  "answer never enters the main history" guarantee.
+- Compatibility declaration: `engines.dsh` and the `@deepseek-ai/dsh-commands` /
+  `@deepseek-ai/dsh-subagent` peer ranges now say `^0.3.0-rc.4` — the only line
+  this build supports. Hosts on `0.2.0-rc.2` or older should stay on plugin
+  0.1.2.
+- Verified on DeepSeek Harness `0.3.0-rc.4` (cordis 4.2.1, schemastery 3.20.1):
+  the commands API (`register()`, `CommandInvocation`, `CommandResult`), the
+  five stop reasons and the `SubagentResult` fields are unchanged.
+
 ## 0.1.2 — 2026-10-01
 
 - Declared harness `0.2.0-rc.2` support: the harness peer ranges gained an

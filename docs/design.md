@@ -7,7 +7,8 @@ How `/btw` works and why it is shaped this way.
 1. The user types `/btw <question>` in a session composer.
 2. `@deepseek-ai/dsh-commands` parses the line, mints a `commandId`, and invokes
    the registered handler with `{ commandId, agent, rawInput, attachments, signal }`.
-3. The handler delegates to `ctx.subagents.start("fork", …)`:
+3. The handler delegates to
+   `ctx.subagents.startActivation({ provider: "fork", …, delivery: "caller" })`:
 
    - the `fork` provider creates a child agent **seeded with the parent's
      completed turns**, so the side question is answered with the main

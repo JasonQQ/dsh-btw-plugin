@@ -38,9 +38,9 @@ function stubCtx({ provider = "fork", start } = {}) {
 			getProvider(name) {
 				return name === provider ? { name } : void 0;
 			},
-			async start(usedProvider, request) {
-				assert.equal(usedProvider, provider);
-				return start(request);
+			async startActivation(spec) {
+				assert.equal(spec.provider, provider);
+				return start(spec);
 			}
 		},
 		effect(generator) {
@@ -132,6 +132,7 @@ test("returns the subagent answer as a success result", async () => {
 	assert.equal(calls.length, 1);
 	assert.equal(calls[0].parent, agent);
 	assert.equal(calls[0].label, "btw");
+	assert.equal(calls[0].delivery, "caller");
 	assert.equal(calls[0].signal.constructor.name, "AbortSignal");
 	assert.match(calls[0].prompt[0].text, /what does the code do\?/);
 	assert.match(calls[0].prompt[0].text, /conversation history above/);

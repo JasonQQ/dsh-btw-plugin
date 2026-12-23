@@ -11,8 +11,9 @@ main context stays clean.
 
 - The command is registered through `@deepseek-ai/dsh-commands` (the same
   registry that powers `/compact`, `/goal`, `/plan`).
-- The question is delegated through `ctx.subagents.start("fork", …)`. The
-  `fork` provider spawns a child agent **seeded with the parent's completed
+- The question is delegated through
+  `ctx.subagents.startActivation({ provider: "fork", …, delivery: "caller" })`.
+  The `fork` provider spawns a child agent **seeded with the parent's completed
   turns**, so the side question is answered with full knowledge of the main
   conversation.
 - The child's answer is returned as a plain command result. Command results are
@@ -61,16 +62,21 @@ the shipped `@deepseek-ai/dsh-base` composition).
 
 | Harness (`@deepseek-ai/dsh-*`) | cordis | schemastery | Status                                                                    |
 | ------------------------------ | ------ | ----------- | ------------------------------------------------------------------------- |
-| `0.2.0-rc.2`                   | 4.0.4  | 3.18.4      | ✅ Verified — DSH Desktop 2.0.17, end-to-end `/btw` run (2026-10-01)       |
-| `0.1.5-rc.2`                   | 4.0.2  | 3.18.2      | ✅ Verified — DSH Desktop 2.0.13, end-to-end `/btw` run (2026-09-23)       |
-| `0.1.1-rc.2`                   | 4.0.1  | 3.18.1      | ✅ Verified — DSH Desktop 2.0.3                                            |
+| `0.3.0-rc.4`                   | 4.2.1  | 3.20.1      | ✅ Verified — DeepSeek Harness 0.3.0-rc.4, end-to-end `/btw` run (2026-12-23) — plugin 0.1.3+ |
+| `0.2.0-rc.2`                   | 4.0.4  | 3.18.4      | ✅ Verified — DSH Desktop 2.0.17, end-to-end `/btw` run (2026-10-01) — plugin 0.1.2 |
+| `0.1.5-rc.2`                   | 4.0.2  | 3.18.2      | ✅ Verified — DSH Desktop 2.0.13, end-to-end `/btw` run (2026-09-23) — plugin 0.1.2 |
+| `0.1.1-rc.2`                   | 4.0.1  | 3.18.1      | ✅ Verified — DSH Desktop 2.0.3 — plugin 0.1.2 |
 
 The command surface this plugin depends on — `commands.register()`,
-`CommandInvocation`, `CommandResult`, `subagents.getProvider()` / `start()`,
-`SubagentRun.result` / `dispose()`, `SubagentResult.output` / `stopReason` and
-the five stop reasons — is unchanged across those lines. The one difference in
-`0.2.0` is a tightening: `SubagentResult.output` is now `readonly
-ContentBlock[]`, which this plugin's `filter`/`map` usage already satisfies.
+`CommandInvocation`, `CommandResult`, `subagents.getProvider()`,
+`SubagentActivation.result` / `dispose()`, `SubagentResult.output` / `stopReason`
+and the five stop reasons — is unchanged across those lines. From DSH
+`0.2.1-alpha.1` on, delegation uses the managed activation API:
+`ctx.subagents.startActivation({ provider, label, prompt, parent, signal,
+delivery: "caller", … })`; the older `ctx.subagents.start(provider, request)` it
+replaced is gone in `0.3.0-rc.4`, so plugin 0.1.3+ requires that API.
+(`0.2.0` also tightened `SubagentResult.output` to `readonly ContentBlock[]`,
+which this plugin's `filter`/`map` usage already satisfies.)
 
 ## Configuration
 
