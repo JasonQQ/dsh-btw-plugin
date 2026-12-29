@@ -62,6 +62,7 @@ the shipped `@deepseek-ai/dsh-base` composition).
 
 | Harness (`@deepseek-ai/dsh-*`) | cordis | schemastery | Status                                                                    |
 | ------------------------------ | ------ | ----------- | ------------------------------------------------------------------------- |
+| `0.4.0-rc.1`                   | 4.3.0  | 3.21.0      | ✅ Verified — DeepSeek Harness 0.4.0-rc.1 — plugin 0.1.4+                  |
 | `0.3.0-rc.4`                   | 4.2.1  | 3.20.1      | ✅ Verified — DeepSeek Harness 0.3.0-rc.4, end-to-end `/btw` run (2026-12-23) — plugin 0.1.3+ |
 | `0.2.0-rc.2`                   | 4.0.4  | 3.18.4      | ✅ Verified — DSH Desktop 2.0.17, end-to-end `/btw` run (2026-10-01) — plugin 0.1.2 |
 | `0.1.5-rc.2`                   | 4.0.2  | 3.18.2      | ✅ Verified — DSH Desktop 2.0.13, end-to-end `/btw` run (2026-09-23) — plugin 0.1.2 |

@@ -2,6 +2,18 @@
 
 All notable changes to `@jasonqq/dsh-btw-plugin` are documented here.
 
+## 0.1.4 — 2026-12-29
+
+- Declared DSH `0.4.0-rc.1` support: `engines.dsh` and the
+  `@deepseek-ai/dsh-commands` / `@deepseek-ai/dsh-subagent` peer ranges gained
+  an explicit `|| ^0.4.0-rc.1` branch. No runtime change — the 0.4.0 surface
+  this plugin uses is unchanged. The release drops `outputSchema` /
+  `SubagentResult.structured` (neither is used here) and changes fork history
+  inheritance (this plugin does no preset selection).
+- Verified against DeepSeek Harness `0.4.0-rc.1` (cordis 4.3.0,
+  schemastery 3.21.0): `startActivation`, `getProvider`, the activation and
+  result shapes, all five stop reasons and the commands API are unchanged.
+
 ## 0.1.3 — 2026-12-23
 
 - Adapted to the DSH `0.3.0-rc.4` subagent API. `ctx.subagents.start(provider,
